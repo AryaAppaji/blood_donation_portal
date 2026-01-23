@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import api from "axios";
 
 export default function SignupPage() {
+  var baseUrl = import.meta.env.VITE_API_BASE_URL;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +24,7 @@ export default function SignupPage() {
     e.preventDefault();
 
     try {
-      const response = await api.post("http://localhost:8000/register-donar", formData);
+      const response = await api.post(`${baseUrl}/register-donar`, formData);
       alert(response.data.msg);
     } catch (error) {
       alert("Registration failed");

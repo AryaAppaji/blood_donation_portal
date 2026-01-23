@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import api from "axios";
 
+var baseUrl = import.meta.env.VITE_API_BASE_URL
+
 export default function GroupCard({ group }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     const fetchCount = async () => {
       try {
-        const response = await api.get("http://localhost:8000/donar-count", {
+        const response = await api.get(`${baseUrl}/donar-count`, {
           params: { group },
         });
         setCount(response.data.donar_count);
